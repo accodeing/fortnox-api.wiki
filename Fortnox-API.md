@@ -5,7 +5,7 @@ Fortnox API is not perfect. There are a couple of things to take into considerat
 Not all HouseWorkTypes available are possible to use when creating a new `Order` or `Invoice`. For instance, creating an `OrderRow` with `HouseWorkType` set to `COOKING` returns:
 > Skattereduktion för en av de valda husarbetestyperna har upphört.
 
-Unfortunately, their documentation does not tell you which types are deprecated...
+Unfortunately, their documentation does not tell you which types are deprecated... In fact, the deprecated types are simply removed from their documentation, so if you fetch an old `Order`/`Invoice`, you have no clue what HouseWorkType can be set to...
 
 ## Types
 ### Type of attribute DocumentNumber
