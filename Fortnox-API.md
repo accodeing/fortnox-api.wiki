@@ -7,6 +7,40 @@ Not all HouseWorkTypes available are possible to use when creating a new `Order`
 
 Unfortunately, their documentation does not tell you which types are deprecated... In fact, the deprecated types are simply removed from their documentation, so if you fetch an old `Order`/`Invoice`, you have no clue what HouseWorkType can be set to...
 
+## Dependent attributes
+Some attributes depends on other attributes.
+
+### `Invoice.InvoiceRows.Discount`
+`Discount` have two different limits depending on `DiscountType`. Calling Fortnox with
+```
+{
+  "Invoice":{
+    "CustomerNumber":"1",
+    "InvoiceRows":[
+      {"ArticleNumber":"0000","Discount":12.0001,"DiscountType":"PERCENT","Price":20.0}
+    ]
+  }
+}
+```
+gives an `InvoiceRow` with `"Discount":12,"DiscountType":"PERCENT"`
+
+Calling Fortnox with
+```
+{
+  "Invoice":{
+    "CustomerNumber":"1",
+    "InvoiceRows":[
+      {"ArticleNumber":"0000","Discount":123456.0,"DiscountType":"PERCENT","Price":20.0}
+    ]
+  }
+}
+```
+gives
+```
+     Fortnox::API::RemoteServerError:
+       Ogiltig rabatt. Får inte överstiga 100 %
+```
+
 ## Types
 ### Type of attribute DocumentNumber
 `Customer` attribute `DocumentNumber` can be both an `Integer` and a `String` according to Fortnox... See [#78](https://github.com/my-codeworks/fortnox-api/issues/78).
