@@ -56,3 +56,11 @@ Creating an `Order` without `OrderRows` returns `InternalError`. Fortnox is work
 If you create an `Order` or `Invoice` with an `OrderRow`/`InvoiceRow` without both `ArticleNumber` and `AccountNumber` Fortnox gives you this splendid message:
 > Kunde inte hitta konto.
 (I think you can set a default account number for rows.)
+
+## Fortnox rewrites attributes
+### TermsOfPayments
+This model has a `code` attribute. `30days` is a valid attribute value, but the API rewrites this as `30DAYS` and a `GET` request with `30days` will return `Not Found`. This is not documented anywhere...
+
+## Not documented limitations
+### TermsOfPayments
+The `code` attribute has no limits according to the documentations, but when sending `30 days` to the API, you get an error saying that the value must be alphanumeric.
