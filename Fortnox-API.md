@@ -7,6 +7,51 @@ Not all HouseWorkTypes available are possible to use when creating a new `Order`
 
 Unfortunately, their documentation does not tell you which types are deprecated... In fact, the deprecated types are simply removed from their documentation, so if you fetch an old `Order`/`Invoice`, you have no clue what HouseWorkType can be set to...
 
+### VAT on Invoices and Orders rows
+
+If you create an Invoice with the following data:
+
+```
+$ curl -X "POST" "https://api.fortnox.se/3/invoices" \
+>      (credentials...)
+>      -d $'{
+>        "Invoice": {
+>          "CustomerNumber": "188",
+>            "InvoiceRows": [
+>            {
+>              "ArticleNumber": "1",
+>              "DeliveredQuantity": "10.00",
+>              "VAT": "25"
+>            }
+>            ]
+>        }
+>      }'
+```
+
+You get the following when you query the created Invoice:
+
+```
+{"Invoice":
+  {...,
+  "InvoiceRows":[
+    {
+      ...
+      DeliveredQuantity":"10.00",
+      ...,
+      "Price":100,
+      "PriceExcludingVAT":100,
+      ...,
+      "Total":1000,
+      "TotalExcludingVAT":1000,
+      "Unit":"",
+      "VAT":25}
+  ]
+```
+
+Notice that the `Price` and `PriceExcludingVAT` have the exact same amount. The same goes for `Total` and `TotalExcludingVAT`. Strange, right? The `VAT` is set to `25`%.
+
+It works like this: `Invoice` (and `Order`) has a `VATIncluded` attribute. If it is set to `true`, `Price` and `Total` will be VAT included and `PriceExcludingVAT` and `TotalExcludingVAT` will obviously be VAT excluded. BUT if you set `VATIncluded` to false, all those attributes will be VAT exclusive and none inclusive. If you want to know the VAT for each row, then you have to calculate it yourself! I have suggested to Fortnox to fix this wierd logic by adding a `TotalVAT` and `PriceWithVAT` that always holds the `VAT` amount. Then `Price` and `Total` can be VAT included/excluded depending on the value of `VATIncluded`. Fortnox said they will add this to their to do list...
+
 ## Dependent attributes
 Some attributes depends on other attributes.
 
