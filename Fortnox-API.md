@@ -104,7 +104,8 @@ Creating an `Order` without `OrderRows` returns `InternalError`. Fortnox is work
 ### Kunde inte hitta konto.
 If you create an `Order` or `Invoice` with an `OrderRow`/`InvoiceRow` without both `ArticleNumber` and `AccountNumber` Fortnox gives you this splendid message:
 > Kunde inte hitta konto.
-(I think you can set a default account number for rows.)
+
+I think you can set a default account number for rows.
 
 ## Fortnox rewrites attributes
 ### TermsOfPayments
