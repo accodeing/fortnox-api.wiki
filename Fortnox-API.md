@@ -117,3 +117,18 @@ The `code` attribute has no limits according to the documentations, but when sen
 
 ### Row description
 The row description for `Invoice` (and I guess for `Offer` and `Order` as well) has a limit of 255 characters.
+
+## Consistency
+### Customer's SalesAccount attribute
+If you create a `Customer` with the following JSON payload, with `SalesAccount` as a **string** just like the documentation says it should be
+```
+{"Customer":{"Name":"Customer with Sales Account","SalesAccount":"3001"}}
+```
+Fortnox returns `SalesAccount` as an **integer**...
+```
+{"Customer":{"@url":"https:\/\/api.fortnox.se\/3\/customers\/242",..., "SalesAccount":3001}}
+```
+When you then fetch **the same Customer you just created**, you get the `SalesAccount` as a **string**
+```
+{"Customer": "@url":"https:\/\/api.fortnox.se\/3\/customers\/242", ..., "SalesAccount":"3001"}}
+```
