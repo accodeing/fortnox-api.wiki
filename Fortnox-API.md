@@ -114,3 +114,6 @@ This model has a `code` attribute. `30days` is a valid attribute value, but the 
 ## Not documented limitations
 ### TermsOfPayments
 The `code` attribute has no limits according to the documentations, but when sending `30 days` to the API, you get an error saying that the value must be alphanumeric.
+
+### Row description
+The row description for `Invoice` (and I guess for `Offer` and `Order` as well) has a limit of 255 characters.
