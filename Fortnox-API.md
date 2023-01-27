@@ -1,6 +1,15 @@
 Fortnox API is not perfect. There are a couple of things to take into consideration when using it.
 
 # Good to know
+## Article
+If you create a new Article, the `SalesAccount` will default to the default sales account set in the Fortnox settings. An interesting thing though is that this account might not exist in the chart of accounts. Therefore, this strange thing can happen (requests and responses below are the raw HTTP requests/responses):
+
+1. You create an new Article via the API: `'{"Article":{"Description":"A value","SalesAccount":1250}}'` and you get an Article back that has `SalesAccount` set: `'{"Article":{"Description":"A Value",  "SalesAccount":1250, "PurchaseAccount":4000, ...}}'`.
+2. You try to update the newly created Article with `'{"Article":{"Description":"Updated description"}}'` and you get this back:
+`'{"ErrorInformation":{"error":1,"message":"Inköpskonto inte uppdaterat. Kontot \"4000\" existerar inte. (PurchaseAccount)", ...}}'`
+
+We haven't even touched the `SalesAccount` but you still get an error. So the account that the API says that the Article has does not necessarily need to exist in "reality"...
+
 ## HouseWorkType
 ### Legacy types
 Not all HouseWorkTypes available are possible to use when creating a new `Order` or `Invoice`. For instance, creating an `OrderRow` with `HouseWorkType` set to `COOKING` returns:
